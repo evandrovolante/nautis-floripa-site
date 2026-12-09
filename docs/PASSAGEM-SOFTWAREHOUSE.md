@@ -109,6 +109,7 @@ Hoje o site **não oferece reserva nem pagamento**, de propósito: todos os bot�
 
 ## 7. Segurança, domínio e publicação
 
+- **Ordem de lançamento:** o site leva ao app pelo botão "Abrir o app" e pelo QR code. Publiquem o site junto com o app, ou depois dele, e só com o app já sem conteúdo de demonstração: parceiros e preços fictícios e a compra simulada ("Pagamento aprovado"). Se o app ficar num endereço novo, atualizem `appUrl` em `js/config.js` e gerem de novo `assets/qr-app.svg`.
 - `netlify.toml` publica a pasta raiz, sem build, e já envia `X-Content-Type-Options` e `Referrer-Policy`.
 - Falta definir: domínio e HTTPS, `Content-Security-Policy` (o site só carrega fontes do Google e arquivos próprios), `Strict-Transport-Security` e `Permissions-Policy`.
 - O site não coleta dados pessoais. Favoritos ficam no navegador. Com estatísticas ou formulário, incluir aviso de cookies e Política de Privacidade (LGPD), usando os mesmos dados de empresa do app.
