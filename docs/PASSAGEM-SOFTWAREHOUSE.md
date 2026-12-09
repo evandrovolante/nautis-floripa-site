@@ -16,7 +16,8 @@ O fluxo, os textos e o visual estão **aprovados**. Usem este código como espec
 |---|---|---|
 | Fluxo, telas, textos e visual | Pronto e aprovado | Manter |
 | Conteúdo (62 lugares, 13 experiências, 9 roteiros, 6 embarques, 4 regiões, 10 interesses) | Real, importado do app | Passar a ler do mesmo banco do Backoffice |
-| Contato | Botões abrem o WhatsApp com mensagem pronta e o nome do item | Manter. Quando houver reserva, trocar pelo fluxo de compra (seção 6) |
+| Contato | Botões abrem o WhatsApp com mensagem pronta e o nome do item | Manter como alternativa |
+| **Reserva e pagamento** | **Não existe no site** | **Implementar (seção 6)** |
 | Operadores parceiros | Estrutura pronta, **lista vazia de propósito** | Cadastrar só empresas reais. Aparecem sozinhos na página do item |
 | Preços, vagas, avaliações | **Não existem no site, de propósito** | Só mostrar quando vierem de dados reais do Backoffice |
 | Favoritos | `localStorage` do navegador, sem conta | Opcional: sincronizar com a conta do app no futuro |
@@ -37,6 +38,7 @@ Site estático em HTML, CSS e JavaScript puro, **sem framework e sem etapa de bu
 | `js/icons.js` | Ícones SVG do app (objeto `I`) |
 | `js/app.js` | Roteador por hash, páginas (`V.home`, `V.explorar`, `V.detail`, `V.list`, `V.busca`, `V.favoritos`, `V.ajuda`, `V.sobre`), mapa, favoritos e interações |
 | `assets/fotos/` e `assets/fotos/sm/` | Fotos grandes (1400 px, detalhes) e pequenas (720 px, cartões) |
+| `assets/qr-app.svg` | QR code que abre o app web (https://nautis-floripa.netlify.app/) para instalar no celular. Se o endereço do app mudar, gerar de novo |
 | `assets/map-tall.svg` | Mapa ilustrado da ilha (contorno do OpenStreetMap), o mesmo do app |
 | `tools/importar_do_app.py` | Reimporta conteúdo e fotos do repositório do app |
 | `tools/verificar.py` | Testes automáticos de navegação (seção 9) |
@@ -92,14 +94,18 @@ Hoje o Google tende a indexar só a página inicial, porque as páginas usam `#`
 5. Dados estruturados (`TouristAttraction`, `TouristTrip`) nas páginas de detalhe.
 6. Remover a tag `<meta name="claude:search">` do `index.html`. Ela só servia para a prévia.
 
-## 6. Reserva e pagamento
+## 6. Reserva e pagamento (tarefa de vocês)
 
-O site **não promete reserva nem pagamento**: todos os botões comerciais dizem "Consulte disponibilidade" e abrem o WhatsApp com o nome do item. Quando o pagamento estiver pronto no app (regras, gateway e split no documento do app), o caminho sugerido é:
+**Implementar o método de pagamento no site**, usando o mesmo gateway e as mesmas regras do app (gateway com split para o parceiro, webhook de confirmação e reembolso, voucher e check-in: ver "O que é SIMULADO" no documento do app).
 
-- Na página de experiência e roteiro, mostrar as ofertas reais do operador, com preço vindo do Backoffice.
-- O botão principal passa a ser "Reservar". O WhatsApp continua como alternativa.
-- Respeitar as mesmas regras do app: bloqueio de venda com mar ruim e sem vagas.
-- O checkout pode ser no próprio site ou abrir o app. A decisão é do cliente.
+Hoje o site **não oferece reserva nem pagamento**, de propósito: todos os botões comerciais dizem "Consulte disponibilidade" e abrem o WhatsApp com o nome do item. Com o pagamento pronto:
+
+1. Na página de cada experiência e roteiro, mostrar as ofertas reais do operador, com preço, horários e vagas vindos do Backoffice.
+2. O botão principal passa a ser "Reservar" e leva ao checkout (data, quantidade de pessoas, dados do comprador e pagamento por Pix ou cartão). O WhatsApp continua como alternativa.
+3. Aplicar as mesmas regras do app: bloquear a venda quando o mar estiver ruim (`seaBlocked`) ou sem vagas (`seatsLeft`).
+4. Enviar a confirmação e o voucher ao comprador e ao parceiro, e gravar o pedido no mesmo banco do app, para aparecer no Backoffice.
+5. Atualizar Política de Privacidade e Termos (LGPD), porque o checkout coleta nome, e-mail, telefone e CPF.
+6. Trocar os textos "Consulte disponibilidade" e as respostas sobre reserva da página Ajuda (`FAQ` em `js/app.js`).
 
 ## 7. Segurança, domínio e publicação
 

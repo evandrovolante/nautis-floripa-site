@@ -275,7 +275,10 @@ V.home = () => {
     <p>No app você vê as condições do mar, os avisos de segurança e as praias indicadas para o dia, além do mapa e dos seus favoritos.</p>
     <ul class="app-points"><li>${icon('wave')}Condições do mar por região</li><li>${icon('warn')}Avisos de segurança</li><li>${icon('sun')}Praias do dia, conforme vento e chuva</li></ul>
   </div>
-  <div class="download-actions">${appBtn('Abrir o app', 'button dark')}<p>No celular, abra o app e use <strong>Adicionar à tela inicial</strong> no menu do navegador.</p></div>
+  <div class="download-actions">
+    <figure class="qr"><img src="assets/qr-app.svg" alt="QR code para abrir o app Nautis Floripa no celular" width="150" height="150"><figcaption>Aponte a câmera do celular para abrir o app</figcaption></figure>
+    <div class="dl-btns">${appBtn('Abrir o app', 'button dark')}<p>Depois, no menu do navegador, toque em <strong>Adicionar à tela inicial</strong> para instalar o app no celular.</p></div>
+  </div>
 </div></section>
 
 <section class="cta-band"><div class="wrap cta-inner">
