@@ -189,6 +189,7 @@ head = '''/* Conteúdo do site Nautis Floripa.
  *   e ligue o id no campo "parceiros" do lugar, experiência, roteiro ou ponto de embarque.
  * - escolas náuticas: tipo:'Escola náutica', atividades:['kite','vela'] e cursos:'Aula experimental, curso completo'.
  *   A escola aparece sozinha em "Escolas parceiras" na página das experiências listadas em atividades.
+ *   Se a escola forma para habilitação, use habilitacao:['Arrais-Amador','Motonauta']: ela aparece em #/habilitacao.
  * - contato: se um item tiver um WhatsApp próprio (ex.: '5548999999999'), ele substitui o do Nautis.
  * - preco / disponibilidade: deixe em branco até ter dados reais. O site mostra "Consulte disponibilidade".
  */

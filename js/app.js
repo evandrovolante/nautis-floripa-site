@@ -338,6 +338,7 @@ V.explorar = (mode, sel, q) => {
         <div class="sel-copy"><span class="eyebrow">${isReg ? 'REGIÃO' : 'INTERESSE'}</span><h2>${esc(subject)}</h2><p>${esc(S.descricao)}</p>
         <div class="sel-actions">${waBtn(isReg ? 'regiao' : 'interesse', {nome: isReg ? S.nome : (regionF ? `${S.nome} ${(/^Baía/.test(regionName(regionF)) ? 'na ' : 'no ') + regionName(regionF)}` : S.nome)}, isReg ? 'Pedir dicas desta região' : 'Pedir indicação no WhatsApp', 'btn wa')}${appBtn('Abrir o app')}</div></div>
       </div>
+      ${!isReg && sel === 'aulas' ? `<a class="hab-banner" href="#/habilitacao">${icon('anchor')}<span><strong>Quer pilotar lancha ou jet ski?</strong><small>Veja como tirar a habilitação náutica (Arrais-Amador ou Motonauta) em Florianópolis.</small></span>${icon('chev')}</a>` : ''}
       ${types.length ? tabs : ''}
       ${types.length ? shown.map(t => `<section class="res-group" aria-label="${TYPES[t].plural}"><h3 class="res-title">${icon(TYPES[t].icone)}${TYPES[t].plural} <small>${g[t].length}</small></h3>${grid(g[t].map(x => [t, x]), used, {cls: 'cols-2'})}</section>`).join('')
         : empty('Nada por aqui ainda', 'Não encontramos opções com essa combinação. Tente outra região ou interesse.', `<a class="btn ghost" href="${modeUrl(mode, sel)}">Limpar filtro</a>`)}`;
@@ -578,6 +579,7 @@ const FAQ = [
   ['Preciso criar uma conta?', 'Não. Os favoritos ficam salvos neste navegador. Se limpar os dados do navegador, eles são apagados.'],
   ['Qual a diferença entre o site e o app?', 'O site ajuda a planejar: explorar por região ou interesse e conhecer cada lugar. O app acompanha você no dia, com condições do mar, avisos de segurança, praias indicadas para o dia e mapa no celular.'],
   ['As informações de balneabilidade são oficiais?', 'Elas vêm dos relatórios do IMA-SC e podem mudar a cada semana. Antes de entrar na água, confira o relatório mais recente no site do IMA-SC.'],
+  ['Preciso de habilitação para alugar uma lancha?', 'Não, se a lancha vier com marinheiro: quem conduz é ele. Para pilotar você mesmo uma lancha ou um jet ski é preciso a Carteira de Habilitação de Amador (Arrais-Amador ou Motonauta). A página Habilitação náutica explica como tirar em Florianópolis.'],
   ['Tenho uma empresa de passeios. Como aparecer no Nautis?', 'Fale com a equipe pelo WhatsApp. Cadastramos apenas operadores confirmados, com dados reais.'],
 ];
 V.ajuda = () => ({
@@ -621,6 +623,52 @@ V.sobre = () => ({
   </section>`,
 });
 
+
+/* ---------- habilitação náutica ---------- */
+const HAB_FONTE = 'https://www.marinha.mil.br/cpsc/node/324';
+const HAB_ESCOLAS = 'https://www.marinha.mil.br/cpsc/node/335';
+const HAB_CAT = [
+  ['MTA', 'Motonauta', 'Para pilotar jet ski (moto aquática).', 'Aulas práticas em escola cadastrada + prova escrita'],
+  ['ARA', 'Arrais-Amador', 'Lancha e barco a motor em baías, lagoas e perto da costa (navegação interior). É a primeira habilitação de quem começa.', 'Aulas práticas em escola cadastrada + prova escrita'],
+  ['VLA', 'Veleiro', 'Barco a vela sem motor, em navegação interior.', 'Requisitos na NORMAM-211'],
+  ['MSA', 'Mestre-Amador', 'Navegação costeira, em mar aberto.', 'Ter Arrais-Amador + prova escrita'],
+  ['CPA', 'Capitão-Amador', 'Navegação oceânica, sem limite de distância.', 'Ter Mestre-Amador + prova escrita'],
+];
+V.habilitacao = () => {
+  const escolas = (D.operadores || []).filter(o => /escola/i.test(o.tipo || '') && (o.habilitacao || []).length);
+  const waHab = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site do Nautis Floripa e quero indicação de escola náutica para tirar a habilitação (Arrais-Amador ou Motonauta) em Florianópolis.')}`;
+  return {
+    title: 'Habilitação náutica em Florianópolis — Nautis Floripa', nav: '',
+    html: `<section class="page-hero"><div class="wrap">${crumbs([['Início', '#/'], ['Aulas com instrutor', '#/explorar/interesse/aulas'], ['Habilitação náutica']])}<h1>Habilitação náutica (CHA)</h1>
+      <p>Para pilotar você mesmo uma lancha, um veleiro ou um jet ski é preciso ter a Carteira de Habilitação de Amador, emitida pela Marinha. Nos passeios e nas lanchas com marinheiro, quem conduz é o profissional e você não precisa de habilitação.</p></div></section>
+    <section class="wrap help">
+      <h2 class="h-sec">Qual habilitação você precisa</h2>
+      <div class="hab-grid">${HAB_CAT.map(([sig, nome, txt, req]) => `<div class="hab"><span class="hab-sig">${sig}</span><h3>${nome}</h3><p>${txt}</p><small>${req}</small></div>`).join('')}</div>
+      <p class="sum-note">Idade mínima de 18 anos para Motonauta, Arrais, Mestre e Capitão-Amador. Quem tem Arrais, Mestre ou Capitão precisa também da categoria Motonauta para pilotar jet ski.</p>
+      <div class="help-cols">
+        <div>
+          <h2 class="h-sec">Como tirar Arrais-Amador ou Motonauta em Florianópolis</h2>
+          <ol class="stops hab-steps">
+            <li><span class="stop-n">1</span><div><b>Faça as aulas práticas numa escola náutica cadastrada na Capitania</b><p>A escola emite o Atestado de Treinamento, obrigatório para a prova. O mínimo é de 6 horas de prática para Arrais-Amador e 3 horas para Motonauta.</p></div></li>
+            <li><span class="stop-n">2</span><div><b>Estude para a prova escrita</b><p>Cai na prova: luzes de navegação e regras de manobra, balizamento e sinais de perigo. O programa completo está na NORMAM-211.</p></div></li>
+            <li><span class="stop-n">3</span><div><b>Pague a taxa (GRU) e agende pela internet</b><p>Na Capitania dos Portos de Santa Catarina, o atendimento é só com agendamento. Leve documento de identidade, CPF, o requerimento, o comprovante da taxa e o Atestado de Treinamento.</p></div></li>
+            <li><span class="stop-n">4</span><div><b>Faça a prova na Capitania</b><p>A prova é escrita. Com a aprovação, a Capitania emite a sua Carteira de Habilitação de Amador (CHA).</p></div></li>
+          </ol>
+          <h2 class="h-sec">Escolas náuticas</h2>
+          ${escolas.length ? `<div class="partners">${escolas.map(o => `<div class="partner"><strong>${esc(o.nome)}</strong><small>${esc((o.habilitacao || []).join(', '))}${o.cursos ? ' · ' + esc(o.cursos) : ''}</small>${o.whatsapp ? `<a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/${o.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo site do Nautis Floripa e quero informações sobre o curso de habilitação náutica.')}">${icon('chat')}WhatsApp</a>` : ''}</div>`).join('')}</div>` : ''}
+          <p>Só valem as aulas de escolas cadastradas na Capitania. A lista oficial das escolas da Grande Florianópolis, com contato e validade do cadastro, está no site da Marinha.</p>
+          <div class="row-btns"><a class="btn ghost" href="${HAB_ESCOLAS}" target="_blank" rel="noopener">${icon('globe')}<span>Escolas cadastradas na Capitania</span></a><a class="btn ghost" href="${HAB_FONTE}" target="_blank" rel="noopener">${icon('info')}<span>Passo a passo oficial</span></a></div>
+        </div>
+        <aside>
+          <div class="cta-card"><h2>Quer indicação de escola?</h2><p>Conte qual habilitação você quer e o Nautis indica escolas cadastradas em Florianópolis.</p><a class="btn wa block" href="${waHab}" target="_blank" rel="noopener">${icon('chat')}<span>Pedir indicação no WhatsApp</span></a></div>
+          <div class="tips"><h3>${icon('anchor')}Capitania dos Portos de SC</h3><ul><li>Rua 14 de Julho, 440, Estreito, Florianópolis (lado continental, entre as pontes Hercílio Luz e Colombo Salles).</li><li>Atendimento só com agendamento pela internet.</li><li>Regras: NORMAM-211 e NORMAM-212 da Marinha.</li></ul></div>
+          <p class="sum-note">Informações conferidas em dezembro de 2026 no site da Marinha. Taxas e documentos podem mudar: confirme na Capitania antes de agendar.</p>
+        </aside>
+      </div>
+    </section>`,
+  };
+};
+
 V.notFound = () => ({
   title: 'Página não encontrada — Nautis Floripa',
   html: `<section class="wrap nf">${icon('compass')}<h1>Essa página não existe</h1><p>O endereço pode ter mudado. Volte para o início ou busque o que você procura.</p><div class="row-btns"><a class="btn primary" href="#/">Ir para o início</a><a class="btn ghost" href="#/busca">Buscar</a></div></section>`,
@@ -656,6 +704,7 @@ function route() {
   else if (a === 'busca') v = V.busca(q);
   else if (a === 'favoritos') v = V.favoritos();
   else if (a === 'ajuda') v = V.ajuda();
+  else if (a === 'habilitacao') v = V.habilitacao();
   else if (a === 'sobre') v = V.sobre();
   else v = V.notFound();
   const base = a === 'explorar' || a === 'regiao' || a === 'interesse' ? 'explorar' : (a || '') + (TYPES[a] ? '/' + b : '');

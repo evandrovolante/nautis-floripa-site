@@ -60,7 +60,7 @@ Site estático em HTML, CSS e JavaScript puro, **sem framework e sem etapa de bu
 | `...?tipo=lugar\|experiencia\|roteiro\|embarque` | Filtro por tipo dentro do Explorar |
 | `#/lugar/ID`, `#/experiencia/ID`, `#/roteiro/ID`, `#/embarque/ID` | Detalhes |
 | `#/lugares`, `#/experiencias`, `#/roteiros`, `#/embarques` | Listas, com `?regiao=`, `?interesse=` e `?q=` |
-| `#/busca?q=`, `#/favoritos`, `#/ajuda`, `#/sobre` | Demais páginas |
+| `#/busca?q=`, `#/favoritos`, `#/ajuda`, `#/sobre`, `#/habilitacao` | Demais páginas |
 
 O botão "Voltar" usa o histórico do navegador e nunca tira a pessoa do site; quando não há página anterior, vai para a página-mãe. Ao voltar, a rolagem é restaurada.
 
@@ -78,6 +78,8 @@ As coleções usam os mesmos ids do app. Correspondência:
 | `embarques` | `embarques` | Foto emprestada do primeiro destino (o app não tem foto própria) |
 | `operadores` | `operators` | **Vazio no site.** Os do app são fictícios. Campos `atividades[]` e `cursos` para escolas náuticas |
 | `balneabilidadeData` | `banhoData` | Data do relatório do IMA-SC mostrada na página do lugar |
+
+**Habilitação náutica.** A página `#/habilitacao` explica as categorias da CHA e como tirar Arrais-Amador ou Motonauta em Florianópolis, com links oficiais da Marinha (conferidos em dezembro de 2026). Escolas com o campo `habilitacao` preenchido aparecem nela.
 
 **Aulas e escolas náuticas.** O interesse `aulas` ("Aulas com instrutor") reúne as aulas experimentais de kitesurf, vela, stand up e batismo de mergulho. Escola náutica é um tipo de operador (`tipo: 'Escola náutica'`): a escola aparece sozinha em "Escolas parceiras" na página das experiências listadas em `atividades`, igual ao app.
 
