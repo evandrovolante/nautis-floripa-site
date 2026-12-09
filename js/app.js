@@ -403,8 +403,12 @@ V.detail = (t, id) => {
   if (t === 'embarque') {
     add('anchor', 'Tipo', x.tipo); add('clock', 'Saídas', x.horario); add('info', 'Observações', x.observacoes);
   }
-  const parceiros = (x.parceiros || []).map(p => OPS.get(p)).filter(Boolean);
-  const partnersHtml = parceiros.length ? `<h2 class="h-sec">Operadores parceiros</h2><div class="partners">${parceiros.map(o => `<div class="partner"><strong>${esc(o.nome)}</strong><small>${esc(o.tipo || '')}${o.cadastur ? ' · Cadastur ' + esc(o.cadastur) : ''}</small>${o.whatsapp ? `<a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/${o.whatsapp}?text=${encodeURIComponent(C.mensagens.item.replace('{tipo}', '').replace('{nome}', x.nome))}">${icon('chat')}WhatsApp</a>` : ''}</div>`).join('')}</div>` : '';
+  // parceiros ligados ao item + escolas náuticas que dão aula desta experiência
+  const isSchool = o => /escola/i.test(o.tipo || '');
+  const parceiros = [...new Set([...(x.parceiros || []).map(p => OPS.get(p)),
+    ...(t === 'experiencia' ? (D.operadores || []).filter(o => isSchool(o) && (o.atividades || []).includes(x.id)) : [])])].filter(Boolean);
+  const onlySchools = parceiros.length && parceiros.every(isSchool);
+  const partnersHtml = parceiros.length ? `<h2 class="h-sec">${onlySchools ? 'Escolas parceiras' : 'Operadores parceiros'}</h2>${onlySchools ? '<p class="sum-note">Escolas com Cadastur que dão aula desta atividade. Fale direto com a escola.</p>' : ''}<div class="partners">${parceiros.map(o => `<div class="partner"><strong>${esc(o.nome)}</strong><small>${esc(o.tipo || '')}${o.cadastur ? ' · Cadastur ' + esc(o.cadastur) : ''}${o.cursos ? '<br>' + esc(o.cursos) : ''}</small>${o.whatsapp ? `<a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/${o.whatsapp}?text=${encodeURIComponent(C.mensagens.item.replace('{tipo}', isSchool(o) ? 'a aula de' : '').replace('{nome}', x.nome))}">${icon('chat')}WhatsApp</a>` : ''}</div>`).join('')}</div>` : '';
 
   // relacionados, sem repetir itens
   const seen = new Set([`${t}:${x.id}`]);
@@ -434,7 +438,7 @@ V.detail = (t, id) => {
   const related = groups.filter(([, l]) => l.length).map(([title, l]) => `<section class="rel"><h2 class="h-sec">${esc(title)}</h2>${grid(l, used, {cls: 'cols-4', compact: true})}</section>`).join('');
 
   const gmaps = c ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}` : '';
-  const ctaTitle = isCommercial(t) ? (t === 'embarque' ? 'Vai sair daqui?' : 'Quer fazer este passeio?') : 'Vai visitar?';
+  const ctaTitle = isCommercial(t) ? (t === 'embarque' ? 'Vai sair daqui?' : interestsOf(x).includes('aulas') ? 'Quer fazer uma aula?' : 'Quer fazer este passeio?') : 'Vai visitar?';
   const ctaText = isCommercial(t)
     ? 'Fale com a equipe Nautis pelo WhatsApp para consultar disponibilidade, horários e opções. A mensagem já vai com o nome deste item.'
     : 'Tire dúvidas pelo WhatsApp ou abra o app para ver as condições do mar e os avisos do dia.';

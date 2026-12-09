@@ -6,8 +6,10 @@
  *   e use "NOME" no campo fotos. A primeira foto é a capa.
  * - operadores: cadastre aqui só empresas reais e confirmadas, por exemplo:
  *     {id:'op-exemplo', nome:'Nome da empresa', tipo:'Escunas', cadastur:'', whatsapp:'5548999999999',
- *      instagram:'', site:'', experiencias:['escuna'], regioes:['norte']}
+ *      instagram:'', site:'', atividades:['escuna'], cursos:'', regioes:['norte']}
  *   e ligue o id no campo "parceiros" do lugar, experiência, roteiro ou ponto de embarque.
+ * - escolas náuticas: tipo:'Escola náutica', atividades:['kite','vela'] e cursos:'Aula experimental, curso completo'.
+ *   A escola aparece sozinha em "Escolas parceiras" na página das experiências listadas em atividades.
  * - contato: se um item tiver um WhatsApp próprio (ex.: '5548999999999'), ele substitui o do Nautis.
  * - preco / disponibilidade: deixe em branco até ter dados reais. O site mostra "Consulte disponibilidade".
  */
@@ -90,6 +92,14 @@ window.NAUTIS_DATA = {
    "descricao": "Batismo, snorkel e a Reserva do Arvoredo.",
    "icone": "mask",
    "foto": "hero-mergulho"
+  },
+  {
+   "id": "aulas",
+   "nome": "Aulas com instrutor",
+   "curto": "Aulas",
+   "descricao": "Aula experimental de kitesurf, vela, stand up e batismo de mergulho, com instrutor e equipamento.",
+   "icone": "people",
+   "foto": "a-sup2"
   },
   {
    "id": "trilhas",
@@ -304,7 +314,8 @@ window.NAUTIS_DATA = {
    "regiao": "sul",
    "interesses": [
     "ilhas",
-    "mergulho"
+    "mergulho",
+    "aulas"
    ],
    "resumo": "Águas cristalinas, areia branca e rica biodiversidade marinha.",
    "descricao": "Uma das ilhas mais famosas de Florianópolis, com águas cristalinas, areia branca, inscrições rupestres e trilhas guiadas.",
@@ -338,7 +349,8 @@ window.NAUTIS_DATA = {
     "ilhas",
     "sol",
     "esportes",
-    "lanchas"
+    "lanchas",
+    "aulas"
    ],
    "resumo": "Passeios tranquilos pelas águas calmas da lagoa, com belas paisagens.",
    "descricao": "A lagoa mais famosa da ilha, cercada de morros, dunas e restaurantes. Barcos fazem a travessia até a Costa da Lagoa.",
@@ -427,7 +439,8 @@ window.NAUTIS_DATA = {
    "nome": "Arvoredo",
    "regiao": "norte",
    "interesses": [
-    "mergulho"
+    "mergulho",
+    "aulas"
    ],
    "resumo": "Um dos melhores pontos de mergulho do Brasil, com rica vida marinha.",
    "descricao": "Reserva biológica marinha ao norte da ilha, com águas claras e grande biodiversidade.",
@@ -487,7 +500,8 @@ window.NAUTIS_DATA = {
     "ilhas",
     "natureza",
     "esportes",
-    "lanchas"
+    "lanchas",
+    "aulas"
    ],
    "resumo": "Praia de águas calmas e o forte de São José da Ponta Grossa.",
    "descricao": "Praia de mar calmo, com a Fortaleza de São José da Ponta Grossa no canto.",
@@ -546,7 +560,8 @@ window.NAUTIS_DATA = {
     "passeios",
     "gastronomia",
     "natureza",
-    "sol"
+    "sol",
+    "aulas"
    ],
    "resumo": "Vilarejo açoriano com casario histórico e pôr do sol sobre a baía.",
    "descricao": "Charmoso vilarejo açoriano, com casarios históricos, ótimos restaurantes e um visual incrível da Baía Norte.",
@@ -2093,7 +2108,8 @@ window.NAUTIS_DATA = {
    "curto": "Mergulho",
    "icone": "mask",
    "interesses": [
-    "mergulho"
+    "mergulho",
+    "aulas"
    ],
    "regioes": [
     "norte",
@@ -2213,7 +2229,8 @@ window.NAUTIS_DATA = {
    "curto": "Stand up",
    "icone": "paddle",
    "interesses": [
-    "esportes"
+    "esportes",
+    "aulas"
    ],
    "regioes": [
     "lagoa",
@@ -2253,7 +2270,8 @@ window.NAUTIS_DATA = {
    "curto": "Kitesurf",
    "icone": "kite",
    "interesses": [
-    "esportes"
+    "esportes",
+    "aulas"
    ],
    "regioes": [
     "lagoa"
@@ -2371,6 +2389,7 @@ window.NAUTIS_DATA = {
    "icone": "sail",
    "interesses": [
     "esportes",
+    "aulas",
     "passeios"
    ],
    "regioes": [

@@ -66,7 +66,7 @@ for r in sorted(pub(seed['regions']), key=lambda r: r['ordem']):
                     'mapa': {'x': mp['x'], 'y': mp['y'], 'area': mp['pts']}})
 
 interesses = []
-ORDEM_SITE = ['ilhas', 'passeios', 'mergulho', 'trilhas', 'sol', 'esportes', 'natureza', 'gastronomia', 'lanchas', 'apoio']
+ORDEM_SITE = ['ilhas', 'passeios', 'mergulho', 'aulas', 'trilhas', 'sol', 'esportes', 'natureza', 'gastronomia', 'lanchas', 'apoio']
 for c in sorted(pub(seed['categories']), key=lambda c: (ORDEM_SITE.index(c['id']) if c['id'] in ORDEM_SITE else 99, c['ordem'])):
     interesses.append({'id': c['id'], 'nome': c['nome'], 'curto': c['curto'], 'descricao': c['descricao'],
                        'icone': c['icone'], 'foto': foto(c['img'])})
@@ -92,9 +92,9 @@ for p in places:
 EMB = {e['id']: e for e in pub(seed['embarques'])}
 # interesse de cada experiência (o app não guarda essa ligação)
 ATV_INT = {'escuna': ['passeios', 'ilhas'], 'lancha': ['lanchas', 'passeios'], 'barco-linha': ['passeios'],
-           'travessia-campeche': ['passeios', 'ilhas'], 'mergulho': ['mergulho'], 'snorkel': ['mergulho', 'ilhas'],
-           'caiaque': ['esportes'], 'sup': ['esportes'], 'kite': ['esportes'], 'golfinhos': ['natureza', 'passeios'],
-           'por-do-sol': ['sol', 'passeios'], 'vela': ['esportes', 'passeios'], 'ostras': ['gastronomia', 'passeios']}
+           'travessia-campeche': ['passeios', 'ilhas'], 'mergulho': ['mergulho', 'aulas'], 'snorkel': ['mergulho', 'ilhas'],
+           'caiaque': ['esportes'], 'sup': ['esportes', 'aulas'], 'kite': ['esportes', 'aulas'], 'golfinhos': ['natureza', 'passeios'],
+           'por-do-sol': ['sol', 'passeios'], 'vela': ['esportes', 'aulas', 'passeios'], 'ostras': ['gastronomia', 'passeios']}
 atividades = []
 for a in sorted(pub(seed['activities']), key=lambda a: a.get('ordem', 99)):
     regs = []
@@ -185,8 +185,10 @@ head = '''/* Conteúdo do site Nautis Floripa.
  *   e use "NOME" no campo fotos. A primeira foto é a capa.
  * - operadores: cadastre aqui só empresas reais e confirmadas, por exemplo:
  *     {id:'op-exemplo', nome:'Nome da empresa', tipo:'Escunas', cadastur:'', whatsapp:'5548999999999',
- *      instagram:'', site:'', experiencias:['escuna'], regioes:['norte']}
+ *      instagram:'', site:'', atividades:['escuna'], cursos:'', regioes:['norte']}
  *   e ligue o id no campo "parceiros" do lugar, experiência, roteiro ou ponto de embarque.
+ * - escolas náuticas: tipo:'Escola náutica', atividades:['kite','vela'] e cursos:'Aula experimental, curso completo'.
+ *   A escola aparece sozinha em "Escolas parceiras" na página das experiências listadas em atividades.
  * - contato: se um item tiver um WhatsApp próprio (ex.: '5548999999999'), ele substitui o do Nautis.
  * - preco / disponibilidade: deixe em branco até ter dados reais. O site mostra "Consulte disponibilidade".
  */

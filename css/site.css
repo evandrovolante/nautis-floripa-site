@@ -398,6 +398,7 @@ h3{font-size:1.15rem}
 .stops a:hover{color:var(--blue);text-decoration:underline}
 .stops p{margin:0;color:var(--muted);font-size:.9rem}
 .partners{display:grid;gap:10px}
+.sum-note{color:var(--muted);font-size:.9rem;margin:-4px 0 12px}
 .partner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .partner strong{flex:1}
 .partner small{color:var(--muted);width:100%;order:3}

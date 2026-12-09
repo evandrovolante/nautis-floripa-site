@@ -76,8 +76,10 @@ As coleções usam os mesmos ids do app. Correspondência:
 | `experiencias` | `activities` | `interesses` e `regioes` são calculados no importador (o app não guarda) |
 | `roteiros` | `routes` | `paradas[].lugar` aponta para `lugares` |
 | `embarques` | `embarques` | Foto emprestada do primeiro destino (o app não tem foto própria) |
-| `operadores` | `operators` | **Vazio no site.** Os do app são fictícios |
+| `operadores` | `operators` | **Vazio no site.** Os do app são fictícios. Campos `atividades[]` e `cursos` para escolas náuticas |
 | `balneabilidadeData` | `banhoData` | Data do relatório do IMA-SC mostrada na página do lugar |
+
+**Aulas e escolas náuticas.** O interesse `aulas` ("Aulas com instrutor") reúne as aulas experimentais de kitesurf, vela, stand up e batismo de mergulho. Escola náutica é um tipo de operador (`tipo: 'Escola náutica'`): a escola aparece sozinha em "Escolas parceiras" na página das experiências listadas em `atividades`, igual ao app.
 
 Campos preparados em todos os itens comerciais: `parceiros` (ids de operadores) e `contato` (WhatsApp próprio, que substitui o do Nautis).
 
