@@ -5,6 +5,8 @@ App: https://nautis-floripa.netlify.app/ · Conteúdo e marca vêm do repositór
 
 Site estático (HTML, CSS e JavaScript puro). Não tem etapa de build e abre em qualquer hospedagem.
 
+**Software house:** comece pelo documento de passagem [`docs/PASSAGEM-SOFTWAREHOUSE.md`](docs/PASSAGEM-SOFTWAREHOUSE.md). Testes automáticos: `tools/verificar.py`.
+
 ## Estrutura
 
 | Arquivo | O que é |
