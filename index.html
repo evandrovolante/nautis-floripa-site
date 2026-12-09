@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06265A">
+<title>Nautis Floripa — Florianópolis pelo mar</title>
+<meta name="description" content="Descubra Florianópolis pelo mar: praias, ilhas, passeios de barco, mergulho, roteiros e pontos de embarque por região ou por interesse.">
+<meta property="og:title" content="Nautis Floripa — Florianópolis pelo mar">
+<meta property="og:description" content="Praias, ilhas, passeios, roteiros e pontos de embarque de Florianópolis, por região ou por interesse.">
+<meta property="og:image" content="assets/fotos/hero-manha.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/marca/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a href="#view" class="skip">Pular para o conteúdo</a>
+
+<header class="site-header" id="topo">
+  <div class="wrap header-row">
+    <a class="logo" href="#/" aria-label="Nautis Floripa, início">
+      <img src="assets/marca/logo-mark.png" alt="" width="54" height="54">
+      <span class="wordmark">NAUTIS<small>F L O R I P A</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a href="#/" data-nav="inicio">Início</a>
+      <a href="#/explorar/regiao" data-nav="regiao">Por região</a>
+      <a href="#/explorar/interesse" data-nav="interesse">Por interesse</a>
+      <a href="#/roteiros" data-nav="roteiros">Roteiros</a>
+      <a href="#/experiencias" data-nav="experiencias">Experiências</a>
+      <a href="#/ajuda" data-nav="ajuda">Ajuda</a>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-link" href="#/busca" aria-label="Buscar" data-nav="busca"><span data-icon="search"></span></a>
+      <a class="icon-link" href="#/favoritos" aria-label="Favoritos" data-nav="favoritos"><span data-icon="heart"></span><b class="fav-count" id="favCount" hidden></b></a>
+      <a class="header-action" data-app href="#" target="_blank" rel="noopener">Abrir o app</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="#/" aria-label="Nautis Floripa, início"><img src="assets/marca/logo-mark-white.png" alt="" width="54" height="54"><span class="wordmark">NAUTIS<small>F L O R I P A</small></span></a>
+      <p>Florianópolis pelo mar.<br>Uma experiência do ecossistema Navega HUB.</p>
+    </div>
+    <div class="footer-links">
+      <strong>Explorar</strong>
+      <a href="#/explorar/regiao">Por região</a>
+      <a href="#/explorar/interesse">Por interesse</a>
+      <a href="#/lugares">Lugares</a>
+      <a href="#/experiencias">Experiências</a>
+      <a href="#/roteiros">Roteiros</a>
+      <a href="#/embarques">Pontos de embarque</a>
+    </div>
+    <div class="footer-links">
+      <strong>Nautis</strong>
+      <a href="#/sobre">Sobre o Nautis</a>
+      <a href="#/ajuda">Ajuda e segurança</a>
+      <a href="#/favoritos">Favoritos</a>
+      <a data-app href="#" target="_blank" rel="noopener">Abrir o app</a>
+    </div>
+    <div class="footer-links">
+      <strong>Contato</strong>
+      <a data-wa href="#" target="_blank" rel="noopener">WhatsApp · <span data-wa-label></span></a>
+      <a data-hub href="#" target="_blank" rel="noopener">by Navega HUB</a>
+      <small>© <span id="year"></span> Nautis Floripa</small>
+    </div>
+  </div>
+  <details class="credits wrap"><summary>Créditos das fotografias</summary><div id="credits"></div></details>
+</footer>
+
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar com o Nautis no WhatsApp"><span data-icon="chat"></span><span class="wa-float-label">Fale com o Nautis</span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
