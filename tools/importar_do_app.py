@@ -174,6 +174,7 @@ data = {
     'regioes': regioes, 'interesses': interesses, 'lugares': lugares, 'experiencias': atividades,
     'roteiros': roteiros, 'embarques': embarques,
     'operadores': [],
+    'balneabilidadeData': seed.get('banhoData', ''),
     'emergencia': emergencia, 'creditos': creditos,
 }
 head = '''/* Conteúdo do site Nautis Floripa.

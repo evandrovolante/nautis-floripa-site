@@ -8,6 +8,8 @@ window.NAUTIS_CONFIG = {
   // Mensagens prontas do WhatsApp. {tipo} e {nome} são trocados pelo item escolhido.
   mensagens: {
     item: 'Olá! Vim pelo site do Nautis Floripa e quero saber mais sobre {tipo} "{nome}". Pode me ajudar com disponibilidade e informações?',
+    regiao: 'Olá! Vim pelo site do Nautis Floripa e quero dicas de passeios e lugares em {nome}. Pode me ajudar?',
+    interesse: 'Olá! Vim pelo site do Nautis Floripa e quero indicações de {nome}. Pode me ajudar com opções e disponibilidade?',
     geral: 'Olá! Vim pelo site do Nautis Floripa e quero ajuda para planejar um passeio pelo mar em Florianópolis.'
   }
 };

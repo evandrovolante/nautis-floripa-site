@@ -2872,6 +2872,7 @@ window.NAUTIS_DATA = {
   }
  ],
  "operadores": [],
+ "balneabilidadeData": "13/11/2026",
  "emergencia": [
   {
    "n": "185",

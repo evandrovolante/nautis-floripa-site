@@ -15,7 +15,7 @@ const icon = (n, cls = '') => (I[n] || I.pin).replace('<svg', `<svg class="ic ${
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const foto = (k, sm) => k ? `assets/fotos/${sm ? 'sm/' : ''}${k}.jpg` : '';
 const img = (k, alt = '', sm = true, cls = '', eager = false) => k
-  ? `<img class="${cls}" src="${foto(k, sm)}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy"'} decoding="async" onerror="this.classList.add('img-fail')">`
+  ? `<img class="${cls}" src="${foto(k, sm)}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`
   : `<span class="img-ph ${cls}">${icon('image')}</span>`;
 
 /* ---------- dados ---------- */
@@ -85,6 +85,16 @@ function viewFor(regionId) {
   if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
   return [x0, y0, w, h].map(v => Math.round(v));
 }
+function viewForPins(pins) {
+  const ps = pins.map(p => project(coordsOf(p.t, p.x))).filter(Boolean);
+  if (ps.length < 2) return MAP.full;
+  let x0 = Math.min(...ps.map(p => p.x)), x1 = Math.max(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)), y1 = Math.max(...ps.map(p => p.y));
+  const pad = 45; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  let w = x1 - x0, h = y1 - y0; const ar = MAP.full[2] / MAP.full[3];
+  if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
+  if (w >= MAP.full[2]) return MAP.full;
+  return [x0, y0, w, h].map(v => Math.round(v));
+}
 /* opts: {mode, region, pins:[{t,x,active}], clickRegions, view} */
 function mapSvg(opts) {
   const vb = opts.view || MAP.full, k = vb[2] / MAP.full[2];
@@ -126,8 +136,9 @@ const favBtn = (t, x, cls = '') => `<button class="fav-btn ${cls}" data-fav="${t
 /* ---------- contato ---------- */
 function waUrl(t, x) {
   const num = (x && x.contato) || C.whatsapp;
-  const ART = {regiao: 'a região', interesse: 'o interesse', lugar: 'o lugar', experiencia: 'a experiência', roteiro: 'o roteiro', embarque: 'o ponto de embarque'};
-  const msg = x ? C.mensagens.item.replace('{tipo}', ART[t] || '').replace('{nome}', x.nome) : C.mensagens.geral;
+  const ART = {lugar: 'o lugar', experiencia: 'a experiência', roteiro: 'o roteiro', embarque: 'o ponto de embarque'};
+  const tpl = !x ? C.mensagens.geral : (t === 'regiao' || t === 'interesse') ? C.mensagens[t] : C.mensagens.item;
+  const msg = tpl.replace('{tipo}', ART[t] || '').replace('{nome}', x ? x.nome : '');
   return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 }
 const waBtn = (t, x, label = 'Consultar disponibilidade', cls = 'btn wa') => `<a class="${cls}" href="${waUrl(t, x)}" target="_blank" rel="noopener">${icon('chat')}<span>${label}</span></a>`;
@@ -301,7 +312,7 @@ V.explorar = (mode, sel, q) => {
   // pinos: lugares e pontos de embarque (têm localização)
   const pinsFrom = has || regionF ? g : itemsWhere((t, x) => isReg ? false : true);
   const pins = (isReg && !has) ? [] : ['lugar', 'embarque'].flatMap(t => pinsFrom[t].map(x => ({t, x})));
-  const view = viewFor(regionF);
+  const view = regionF ? viewFor(regionF) : (!isReg && has ? viewForPins(pins) : MAP.full);
   const map = mapSvg({region: regionF, pins, view, labels: isReg, label: isReg ? 'Mapa: escolha uma região' : 'Mapa com os pontos do interesse escolhido'});
 
   let results;
@@ -322,7 +333,7 @@ V.explorar = (mode, sel, q) => {
     results = `<div class="sel-summary">
         <div class="sel-photo">${img(S.foto, '', true)}</div>
         <div class="sel-copy"><span class="eyebrow">${isReg ? 'REGIÃO' : 'INTERESSE'}</span><h2>${esc(subject)}</h2><p>${esc(S.descricao)}</p>
-        <div class="sel-actions">${waBtn(isReg ? 'regiao' : 'interesse', {nome: subject}, isReg ? 'Pedir dicas desta região' : 'Pedir indicação no WhatsApp', 'btn wa')}${appBtn('Ver no app')}</div></div>
+        <div class="sel-actions">${waBtn(isReg ? 'regiao' : 'interesse', {nome: isReg ? S.nome : (regionF ? `${S.nome} ${(/^Baía/.test(regionName(regionF)) ? 'na ' : 'no ') + regionName(regionF)}` : S.nome)}, isReg ? 'Pedir dicas desta região' : 'Pedir indicação no WhatsApp', 'btn wa')}${appBtn('Abrir o app')}</div></div>
       </div>
       ${types.length ? tabs : ''}
       ${types.length ? shown.map(t => `<section class="res-group" aria-label="${TYPES[t].plural}"><h3 class="res-title">${icon(TYPES[t].icone)}${TYPES[t].plural} <small>${g[t].length}</small></h3>${grid(g[t].map(x => [t, x]), used, {cls: 'cols-2'})}</section>`).join('')
@@ -374,7 +385,7 @@ V.detail = (t, id) => {
     add('cal', 'Melhor época', x.melhorEpoca); add('shield', 'Cuidados', x.cuidados);
     const B = {propria: ['Própria para banho', 'good'], parcial: ['Parcialmente própria', 'warn'], impropria: ['Imprópria para banho', 'bad'], sem: ['Sem monitoramento', 'neutral']};
     const b = B[(x.balneabilidade || {}).status];
-    if (b) extra += `<div class="bal ${b[1]}">${icon('drop')}<div><strong>Balneabilidade: ${b[0]}</strong><span>${esc(x.balneabilidade.obs || '')} Confirme no IMA-SC antes de entrar na água.</span></div></div>`;
+    if (b) extra += `<div class="bal ${b[1]}">${icon('drop')}<div><strong>Balneabilidade: ${b[0]}</strong><span>${esc(x.balneabilidade.obs || '')} ${D.balneabilidadeData && x.balneabilidade.status !== 'sem' ? `Relatório do IMA-SC de ${esc(D.balneabilidadeData)}: a situação muda toda semana, confira o boletim atual antes de entrar na água.` : 'Confira o boletim atual do IMA-SC antes de entrar na água.'}</span></div></div>`;
   }
   if (t === 'experiencia') {
     add('clock', 'Duração', x.duracao); add('level', 'Nível', x.nivel); add('people', 'Para quem', x.publico); add('cal', 'Melhor época', x.melhorEpoca);
@@ -493,11 +504,11 @@ V.list = (t, q) => {
 </div></section>
 <section class="wrap list-page">
   <div class="filters">
-    <form class="filter-search" data-list-search="${t}" role="search">${icon('search')}<label class="sr" for="lq">Filtrar ${T.plural.toLowerCase()}</label><input id="lq" name="q" type="search" value="${esc(term)}" placeholder="Filtrar por nome"></form>
+    <form class="filter-search" data-list-search="${t}" role="search">${icon('search')}<label class="sr" for="lq">Filtrar ${T.plural.toLowerCase()}</label><input id="lq" name="q" type="search" value="${esc(term)}" placeholder="Filtrar por nome" data-live-filter></form>
     <div class="sub-filter" role="group" aria-label="Região"><span>Região:</span><a class="mini-chip${!r ? ' on' : ''}" href="${url({regiao: ''})}">Todas</a>${D.regioes.map(x => `<a class="mini-chip${x.id === r ? ' on' : ''}" href="${url({regiao: x.id})}">${esc(x.curto)}</a>`).join('')}</div>
     ${ints.length > 1 ? `<div class="sub-filter" role="group" aria-label="Interesse"><span>Interesse:</span><a class="mini-chip${!i ? ' on' : ''}" href="${url({interesse: ''})}">Todos</a>${ints.map(x => `<a class="mini-chip${x.id === i ? ' on' : ''}" href="${url({interesse: x.id})}">${esc(x.curto)}</a>`).join('')}</div>` : ''}
   </div>
-  <p class="count">${plural(list.length, T.nome.toLowerCase(), T.plural.toLowerCase())}</p>
+  <p class="count" aria-live="polite" data-count data-one="${T.nome.toLowerCase()}" data-many="${T.plural.toLowerCase()}">${plural(list.length, T.nome.toLowerCase(), T.plural.toLowerCase())}</p>
   ${list.length ? grid(list.map(x => [t, x]), new Set(), {cls: 'cols-3'}) : empty('Nenhum resultado', 'Tente remover algum filtro.', `<a class="btn ghost" href="#/${T.lista}">Limpar filtros</a>`)}
 </section>`,
   };
@@ -567,9 +578,9 @@ V.ajuda = () => ({
   html: `<section class="page-hero"><div class="wrap">${crumbs([['Início', '#/'], ['Ajuda']])}<h1>Ajuda e segurança</h1><p>Como usar o site, perguntas frequentes e os contatos de emergência no mar.</p></div></section>
   <section class="wrap help">
     <div class="how">
-      <div><span class="how-n">1</span>${icon('mapI')}<h3>Escolha o caminho</h3><p>Explore por região da ilha ou pelo que você gosta de fazer. Dá para trocar de modo a qualquer momento.</p></div>
-      <div><span class="how-n">2</span>${icon('pin')}<h3>Veja no mapa</h3><p>Toque nos pontos do mapa ou nos cartões para ver lugares, roteiros e onde embarcar.</p></div>
-      <div><span class="how-n">3</span>${icon('chat')}<h3>Fale com o Nautis</h3><p>Pelo WhatsApp a mensagem já vai com o nome do passeio ou lugar que você escolheu.</p></div>
+      <div><span class="how-n" aria-hidden="true">1</span>${icon('mapI')}<h3>Escolha o caminho</h3><p>Explore por região da ilha ou pelo que você gosta de fazer. Dá para trocar de modo a qualquer momento.</p></div>
+      <div><span class="how-n" aria-hidden="true">2</span>${icon('pin')}<h3>Veja no mapa</h3><p>Toque nos pontos do mapa ou nos cartões para ver lugares, roteiros e onde embarcar.</p></div>
+      <div><span class="how-n" aria-hidden="true">3</span>${icon('chat')}<h3>Fale com o Nautis</h3><p>Pelo WhatsApp a mensagem já vai com o nome do passeio ou lugar que você escolheu.</p></div>
     </div>
     <div class="help-cols">
       <div><h2 class="h-sec">Perguntas frequentes</h2>${FAQ.map(([qq, a], i) => `<details class="faq"${i === 0 ? ' open' : ''}><summary>${esc(qq)}${icon('down')}</summary><p>${esc(a)}</p></details>`).join('')}</div>
@@ -611,7 +622,13 @@ V.notFound = () => ({
 /* =====================================================================
    ROTEADOR
    ===================================================================== */
-let lastBase = '', depth = 0;
+let lastBase = '', curN = 0, maxN = 0, cameBack = false;
+const scrollPos = {};
+const jump = y => window.scrollTo({top: y, left: 0, behavior: 'instant'});
+const st = () => (history.state && typeof history.state.n === 'number') ? history.state.n : null;
+try { if (st() == null) history.replaceState({n: 0}, ''); else maxN = curN = st(); } catch {}
+let sT;
+addEventListener('scroll', () => { clearTimeout(sT); sT = setTimeout(() => { scrollPos[curN] = scrollY; }, 120); }, {passive: true});
 function parse() {
   const h = decodeURIComponent((location.hash || '#/').slice(1));
   const [path, qs] = h.split('?');
@@ -644,12 +661,19 @@ function route() {
   $$('[data-nav]').forEach(el => el.dataset.nav === v.nav ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current'));
   closeMenu();
   hydrate(view);
-  if (keep) scrollTo(0, y);
-  else { scrollTo(0, 0); if (lastBase) view.focus({preventScroll: true}); }
+  if (cameBack && scrollPos[curN] != null) { const yy = scrollPos[curN]; jump(yy); requestAnimationFrame(() => jump(yy)); }
+  else if (keep) jump(y);
+  else { jump(0); if (lastBase) view.focus({preventScroll: true}); }
+  cameBack = false;
   if (v.focus) $(v.focus)?.focus();
   lastBase = base;
 }
-window.addEventListener('hashchange', () => { depth++; route(); });
+window.addEventListener('hashchange', () => {
+  const n = st();
+  if (n != null) { cameBack = true; curN = n; }          // voltar/avançar do navegador
+  else { curN = ++maxN; try { history.replaceState({n: curN}, ''); } catch {} }
+  route();
+});
 
 /* ---------- interações ---------- */
 function hydrate(root) {
@@ -658,7 +682,11 @@ function hydrate(root) {
   const box = $('[data-explore-map]', root);
   if (box) setupExploreMap(box);
   const home = $('[data-home-map]', root);
-  if (home) home.addEventListener('click', e => { const rz = e.target.closest('[data-region]'); if (rz) location.hash = `#/explorar/regiao/${rz.dataset.region}`; });
+  if (home) {
+    home.addEventListener('click', e => { const rz = e.target.closest('[data-region]'); if (rz) location.hash = `#/explorar/regiao/${rz.dataset.region}`; });
+    home.addEventListener('keydown', e => { const rz = e.target.closest('[data-region]'); if (rz && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = `#/explorar/regiao/${rz.dataset.region}`; } });
+  }
+  $$('.mini-map [tabindex], .mini-map [role="button"]', root).forEach(el => { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-pressed'); });
 }
 function setupExploreMap(box) {
   const {mode, sel, regf} = box.dataset;
@@ -728,7 +756,9 @@ document.addEventListener('click', e => {
     return;
   }
   const b = e.target.closest('[data-back]');
-  if (b) { if (depth > 0) history.back(); else location.hash = b.dataset.back; return; }
+  if (b) { if (curN > 0) history.back(); else location.hash = b.dataset.back; return; }
+  const sk = e.target.closest('.skip');
+  if (sk) { e.preventDefault(); const v = $('#view'); v.focus(); v.scrollIntoView(); return; }
   const th = e.target.closest('[data-photo]');
   if (th) {
     const fig = $('.g-main'); const k = th.dataset.photo;
@@ -765,6 +795,15 @@ menuBtn.addEventListener('click', () => {
   menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); const p = $('.map-pop'); if (p) p.hidden = true; } });
+document.addEventListener('click', e => { if (document.body.classList.contains('menu-open') && !e.target.closest('#mainNav,#menuBtn')) closeMenu(); });
+addEventListener('resize', () => { const p = $('.map-pop'); if (p && !p.hidden) { p.hidden = true; $$('.pin.on').forEach(x => x.classList.remove('on')); } });
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('img-fail'); }, true);
+document.addEventListener('input', e => {
+  const f = e.target.closest('[data-live-filter]'); if (!f) return;
+  const nt = norm(f.value).trim(); let n = 0;
+  $$('#view .cards .card').forEach(c => { const ok = !nt || norm(c.textContent).includes(nt); c.hidden = !ok; if (ok) n++; });
+  const cEl = $('[data-count]'); if (cEl) cEl.textContent = plural(n, cEl.dataset.one, cEl.dataset.many);
+});
 
 /* links fixos do cabeçalho e rodapé */
 $$('[data-app]').forEach(a => a.href = C.appUrl);
