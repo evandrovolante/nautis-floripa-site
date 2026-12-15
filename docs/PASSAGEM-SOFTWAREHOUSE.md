@@ -38,7 +38,7 @@ Site estático em HTML, CSS e JavaScript puro, **sem framework e sem etapa de bu
 | `js/icons.js` | Ícones SVG do app (objeto `I`) |
 | `js/app.js` | Roteador por hash, páginas (`V.home`, `V.explorar`, `V.detail`, `V.list`, `V.busca`, `V.favoritos`, `V.ajuda`, `V.sobre`), mapa, favoritos e interações |
 | `assets/fotos/` e `assets/fotos/sm/` | Fotos grandes (1400 px, detalhes) e pequenas (720 px, cartões) |
-| `assets/qr-app.svg` | QR code que abre o app web (https://nautis-floripa.netlify.app/) para instalar no celular. Se o endereço do app mudar, gerar de novo |
+| `assets/qr-app.svg` | QR code que abre o app web (https://nautis.softpar.inf.br/) para instalar no celular. Se o endereço do app mudar, gerar de novo |
 | `assets/map-tall.svg` | Mapa ilustrado da ilha (contorno do OpenStreetMap), o mesmo do app |
 | `tools/importar_do_app.py` | Reimporta conteúdo e fotos do repositório do app |
 | `tools/verificar.py` | Testes automáticos de navegação (seção 9) |
@@ -144,5 +144,5 @@ python3 tools/verificar.py http://localhost:8800/index.html
 ## 10. Contatos e links
 
 - WhatsApp comercial: (48) 99688-0042 (`js/config.js`)
-- App: https://nautis-floripa.netlify.app/
+- App: https://nautis.softpar.inf.br/
 - Navega HUB: https://navegahubglobal.com
