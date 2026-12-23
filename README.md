@@ -1,7 +1,7 @@
 # Nautis Floripa — site
 
 Site comercial do Nautis Floripa: Florianópolis pelo mar, por região ou por interesse, com contato pelo WhatsApp.
-App: https://nautis.softpar.inf.br/ · Conteúdo e marca vêm do repositório do app (`evandrovolante/nautis-floripa`).
+App: https://nautis.staging.softpar.inf.br/ · Conteúdo e marca vêm do repositório do app (`evandrovolante/nautis-floripa`).
 
 Site estático (HTML, CSS e JavaScript puro). Não tem etapa de build e abre em qualquer hospedagem.
 

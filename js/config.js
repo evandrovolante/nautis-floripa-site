@@ -2,7 +2,7 @@
 window.NAUTIS_CONFIG = {
   whatsapp: '5548996880042',            // número com DDI e DDD, só dígitos
   whatsappExibicao: '(48) 99688-0042',
-  appUrl: 'https://nautis.softpar.inf.br/',
+  appUrl: 'https://nautis.staging.softpar.inf.br/',
   navegaHubUrl: 'https://navegahubglobal.com',
   instagram: '',                         // ex.: 'https://instagram.com/nautis.floripa' (deixe vazio para esconder)
   // Mensagens prontas do WhatsApp. {tipo} e {nome} são trocados pelo item escolhido.
